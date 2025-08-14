@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "781954230014",
+    "project_id": "chat-box-bf40e",
+    "storage_bucket": "chat-box-bf40e.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:781954230014:android:86d2e4dd7e0de176aaa7af",
+        "android_client_info": {
+          "package_name": "com.example.chat"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "781954230014-s96eo86eeiruudog89d97vbq6rbjp2ei.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.chat",
+            "certificate_hash": "e64881c993877520f6e2b4c66dcb108b49c3f7ef"
+          }
+        },
+        {
+          "client_id": "781954230014-mv5kn72303q1vo7sl3ag3d88tasrv2n2.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB-2MDmKksFno13fOEXosV2GLVEoLedhAk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "781954230014-mv5kn72303q1vo7sl3ag3d88tasrv2n2.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

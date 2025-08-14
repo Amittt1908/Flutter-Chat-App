@@ -1,0 +1,77 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Helper function to check if user is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    // Helper function to check if user is accessing their own data
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+    
+    // Helper function to check if user is a participant in a chatroom
+    function isChatParticipant(chatRoomData) {
+      return isAuthenticated() && 
+             request.auth.uid in chatRoomData.participants;
+    }
+
+    // Users collection rules
+    match /users/{userId} {
+      // Users can read their own profile
+      allow read: if isOwner(userId);
+      
+      // Users can create their own profile during signup
+      allow create: if isOwner(userId);
+      
+      // Users can update their own profile
+      allow update: if isOwner(userId);
+      
+      // Users can delete their own profile
+      allow delete: if isOwner(userId);
+    }
+
+    // Chatrooms collection rules
+    match /chatrooms/{chatRoomId} {
+      // Users can read chatrooms they are participants in
+      allow read: if isAuthenticated() && 
+        request.auth.uid in resource.data.participants;
+      
+      // Users can create chatrooms (handled by server-side validation)
+      allow create: if isAuthenticated();
+      
+      // Users can update chatrooms they are participants in
+      allow update: if isAuthenticated() && 
+        request.auth.uid in resource.data.participants;
+      
+      // Users can delete/archive chatrooms they are participants in
+      allow delete: if isAuthenticated() && 
+        request.auth.uid in resource.data.participants;
+
+      // Messages subcollection rules
+      match /messages/{messageId} {
+        // Users can read messages in chatrooms they are participants in
+        allow read: if isAuthenticated() && 
+          get(/databases/$(database)/documents/chatrooms/$(chatRoomId)).data.participants[request.auth.uid] != null;
+        
+        // Users can create messages in chatrooms they are participants in
+        allow create: if isAuthenticated() && 
+          get(/databases/$(database)/documents/chatrooms/$(chatRoomId)).data.participants[request.auth.uid] != null;
+        
+        // Users can update their own messages
+        allow update: if isAuthenticated() && 
+          resource.data.senderId == request.auth.uid;
+        
+        // Users can delete their own messages
+        allow delete: if isAuthenticated() && 
+          resource.data.senderId == request.auth.uid;
+      }
+    }
+
+    // Deny all other access
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+} 
